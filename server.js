@@ -2206,14 +2206,15 @@ app.post('/pixelTask', async (req, res) => {
     const width = maxX - coords[2] + 1;
     const height = maxY - coords[3] + 1;
 
-    const data = Array.from({ length: width }, () => Array(height).fill(0));
+    // 初始化二维数组 [height][width]
+    const data = Array.from({ length: height }, () => Array(width).fill(0));
+
+    // 填充颜色
     for (const m of marks) {
         const px = m.PxX - coords[2];
         const py = m.PxY - coords[3];
-        const colorId = Object.entries(COLOR_NAMES).find(([id, name]) =>
-            name.toLowerCase() === String(m.color).toLowerCase()
-        )?.[0];
-        if (colorId) data[px][py] = parseInt(colorId, 10);
+        const colorId = palette[m.color] || 0; // 用 RGB->ID 映射
+        if (colorId) data[py][px] = colorId;
     }
 
     // 建立模板管理器

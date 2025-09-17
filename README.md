@@ -9,6 +9,35 @@
 
 A massively updated auto-drawing bot for [wplace.live](https://wplace.live/).
 
+# 说明
+### 本仓库在原版wplacer上增加了像素颜色api以适配[wre守护机](https://github.com/omaivoi/wre), 向本程序发起如下请求即可自动绘图  
+- 请求示例
+```json
+>>
+POST {WPLACER_URL}/pixelTask
+{
+  "taskname": "",
+  "mark": [
+    {"TlX": , "TlY": , "PxX": , "PxY": , "color": ""},
+    {"TlX": , "TlY": , "PxX": , "PxY": , "color": ""},
+    {"TlX": , "TlY": , "PxX": , "PxY": , "color": ""}
+  ]
+}
+
+<<
+{
+  "taskname": "",
+  "taskid": "",
+  "status": ""
+}
+```
+**请注意当从该接口收到任务后会停止来自网页的绘图任务**
+
+### 当前功能并不完善:    
+[ ] `pixelTask`完成后自动删除 (无法实现原因: 原版wplacer总是误判已完成,实际上并没有)  
+[ ] `pixelTask`完成后自动恢复来自网页的绘图任务
+
+# 以下是原版wplacer的说明文档
 ## Features ✅
 
 -   **Simple and easy-to-use web UI:** For managing users and templates
