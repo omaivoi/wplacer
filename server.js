@@ -2670,20 +2670,20 @@ app.post('/pixelTask', async (req, res) => {
     templates[taskId] = manager;
 
     // 停掉所有非 _wre 的任务，被停掉的任务不会重启，wplacer有bug随机判定任务为finished，实际上并没有
-    for (const id in templates) {
-        if (!id.endsWith('_wre') && templates[id]?.running) {
-            templates[id].running = false;
-            templates[id].status = 'Stopped by new WRE task.';
-            log('SYSTEM', 'wplacer', `🛑 Stopped template "${templates[id].name}" (${id})`);
-        }
-    }
+    // for (const id in templates) {
+    //     if (!id.endsWith('_wre') && templates[id]?.running) {
+    //         templates[id].running = false;
+    //         templates[id].status = 'Stopped by new WRE task.';
+    //         log('SYSTEM', 'wplacer', `🛑 Stopped template "${templates[id].name}" (${id})`);
+    //     }
+    // }
 
-    // 启动当前任务
-    manager.running = true;
-    manager.status = 'Started by API';
-    manager.start().catch(e =>
-        log(taskId, manager.masterName, 'Error starting new WRE task', e)
-    );
+    // // 启动当前任务
+    // manager.running = true;
+    // manager.status = 'Started by API';
+    // manager.start().catch(e =>
+    //     log(taskId, manager.masterName, 'Error starting new WRE task', e)
+    // );
 
     return res.json({
         taskname: body.taskname,

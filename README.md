@@ -9,6 +9,10 @@
 
 A massively updated auto-drawing bot for [wplace.live](https://wplace.live/).
 
+# 跑路说明
+- 2025年9月17日: 本次提交融合了[原版wplacer的#403号pr](https://github.com/wplacer/wplacer/pull/403), 如果原版wplacer不能运行不妨试试这个仓库  
+- wplace.live 人机验证过于频繁, 现在几乎需要时刻守着每个账号窗口进行人机验证, 这可能是最后一次提交了, 守护机计划在此终止了
+
 # 说明
 ### 本仓库在原版wplacer上增加了像素颜色api以适配[wre守护机](https://github.com/omaivoi/wre), 向本程序发起如下请求即可自动绘图  
 - 请求示例
@@ -34,7 +38,7 @@ POST {WPLACER_URL}/pixelTask
 **请注意当从该接口收到任务后会停止来自网页的绘图任务**
 
 ### 当前功能并不完善:    
-[ ] `pixelTask`完成后自动删除 (无法实现原因: 原版wplacer总是误判已完成,实际上并没有)  
+[ ] `pixelTask`完成后自动删除
 [ ] `pixelTask`完成后自动恢复来自网页的绘图任务
 
 # 以下是原版wplacer的说明文档
